@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teams Active Keeper - Settings</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .page-header img {
+      width: 48px;
+      height: 48px;
+    }
+
+    .page-title {
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .page-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .settings-section {
+      background-color: var(--bg-secondary);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border-color);
+      gap: 16px;
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .setting-row:first-of-type {
+      padding-top: 0;
+    }
+
+    .setting-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .setting-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .setting-description {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .setting-control {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .time-input {
+      padding: 8px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 14px;
+      width: 100px;
+    }
+
+    .time-input:focus {
+      outline: none;
+      border-color: var(--brand-primary);
+    }
+
+    .method-select {
+      padding: 8px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 14px;
+      min-width: 150px;
+    }
+
+    .schedule-times {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .schedule-times span {
+      color: var(--text-muted);
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--border-color);
+    }
+
+    .export-import {
+      display: flex;
+      gap: 12px;
+    }
+
+    .file-input {
+      display: none;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--brand-success);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    .toast.error {
+      background-color: var(--brand-danger);
+    }
+
+    .version-info {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="page-header">
+    <img src="icons/icon48.png" alt="Teams Active Keeper">
+    <div>
+      <div class="page-title">Teams Active Keeper</div>
+      <div class="page-subtitle">Advanced Settings</div>
+    </div>
+  </div>
+
+  <!-- Activity Settings -->
+  <div class="settings-section">
+    <div class="section-title">Activity Settings</div>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <div class="setting-label">Activity Method</div>
+        <div class="setting-description">How to simulate activity in Teams</div>
+      </div>
+      <div class="setting-control">
+        <select id="activityMethod" class="method-select">
+          <option value="shift">Shift Key (Default)</option>
+          <option value="mouse">Mouse Movement</option>
+          <option value="focus">Focus/Blur</option>
+          <option value="scroll">Scroll</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <div class="setting-label">Pause on User Activity</div>
+        <div class="setting-description">Skip auto-trigger when you're actively using Teams</div>
+      </div>
+      <div class="setting-control">
+        <label class="toggle-switch">
+          <input type="checkbox" id="pauseOnActivity">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Schedule Settings -->
+  <div class="settings-section">
+    <div class="section-title">Schedule</div>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <div class="setting-label">Enable Schedule</div>
+        <div class="setting-description">Only trigger during specified hours</div>
+      </div>
+      <div class="setting-control">
+        <label class="toggle-switch">
+          <input type="checkbox" id="scheduleEnabled">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="setting-row" id="scheduleTimesRow" style="display: none;">
+      <div class="setting-info">
+        <div class="setting-label">Active Hours</div>
+        <div class="setting-description">Time range when auto-trigger is active</div>
+      </div>
+      <div class="setting-control schedule-times">
+        <input type="time" id="scheduleStart" class="time-input" value="09:00">
+        <span>to</span>
+        <input type="time" id="scheduleEnd" class="time-input" value="17:00">
+      </div>
+    </div>
+
+    <div class="setting-row" id="weekdaysRow" style="display: none;">
+      <div class="setting-info">
+        <div class="setting-label">Weekdays Only</div>
+        <div class="setting-description">Don't trigger on weekends</div>
+      </div>
+      <div class="setting-control">
+        <label class="toggle-switch">
+          <input type="checkbox" id="weekdaysOnly">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Appearance Settings -->
+  <div class="settings-section">
+    <div class="section-title">Appearance</div>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <div class="setting-label">Theme</div>
+        <div class="setting-description">Choose light, dark, or system theme</div>
+      </div>
+      <div class="setting-control">
+        <select id="darkMode" class="method-select">
+          <option value="auto">Auto (System)</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <div class="setting-label">Show Badge Icon</div>
+        <div class="setting-description">Display status on the extension icon</div>
+      </div>
+      <div class="setting-control">
+        <label class="toggle-switch">
+          <input type="checkbox" id="showBadge" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Developer Settings -->
+  <div class="settings-section">
+    <div class="section-title">Developer</div>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <div class="setting-label">Debug Mode</div>
+        <div class="setting-description">Enable verbose logging in console</div>
+      </div>
+      <div class="setting-control">
+        <label class="toggle-switch">
+          <input type="checkbox" id="debugMode">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data Management -->
+  <div class="settings-section">
+    <div class="section-title">Data Management</div>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <div class="setting-label">Export/Import Settings</div>
+        <div class="setting-description">Backup or restore your configuration</div>
+      </div>
+      <div class="setting-control export-import">
+        <button id="exportSettings" class="btn btn-secondary" style="padding: 8px 16px; width: auto;">
+          Export
+        </button>
+        <button id="importSettingsBtn" class="btn btn-secondary" style="padding: 8px 16px; width: auto;">
+          Import
+        </button>
+        <input type="file" id="importSettings" class="file-input" accept=".json">
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <div class="setting-label">Reset to Defaults</div>
+        <div class="setting-description">Restore all settings to their default values</div>
+      </div>
+      <div class="setting-control">
+        <button id="resetDefaults" class="btn btn-danger" style="padding: 8px 16px; width: auto;">
+          Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Version Info -->
+  <div class="version-info">
+    Teams Active Keeper v2.1 • Made with <span class="material-symbols-outlined" style="font-size: 14px; color: #e74c3c;">favorite</span>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>
