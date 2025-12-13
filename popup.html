@@ -1,115 +1,113 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <style>
-    body {
-      width: 300px;
-      padding: 15px;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-    .title {
-      font-size: 18px;
-      font-weight: bold;
-      margin-bottom: 15px;
-      color: #333;
-    }
-    .status {
-      padding: 10px;
-      border-radius: 5px;
-      margin-bottom: 15px;
-      text-align: center;
-      font-weight: bold;
-    }
-    .status.active {
-      background-color: #d4edda;
-      color: #155724;
-    }
-    .status.inactive {
-      background-color: #f8d7da;
-      color: #721c24;
-    }
-    .toggle-container {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 15px;
-    }
-    .toggle-label {
-      font-size: 14px;
-      color: #555;
-    }
-    .toggle-switch {
-      position: relative;
-      width: 50px;
-      height: 24px;
-    }
-    .toggle-switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-    .slider {
-      position: absolute;
-      cursor: pointer;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background-color: #ccc;
-      transition: .4s;
-      border-radius: 24px;
-    }
-    .slider:before {
-      position: absolute;
-      content: "";
-      height: 18px;
-      width: 18px;
-      left: 3px;
-      bottom: 3px;
-      background-color: white;
-      transition: .4s;
-      border-radius: 50%;
-    }
-    input:checked + .slider {
-      background-color: #4CAF50;
-    }
-    input:checked + .slider:before {
-      transform: translateX(26px);
-    }
-    .info {
-      font-size: 12px;
-      color: #666;
-      margin-top: 10px;
-      padding: 10px;
-      background-color: #f0f0f0;
-      border-radius: 5px;
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teams Active Keeper</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="title">Teams Active Keeper</div>
-  
-  <div id="status" class="status inactive">
-    Inactive
+  <!-- Header -->
+  <div class="header">
+    <div class="title">Teams Active Keeper</div>
+    <button id="themeToggle" class="theme-toggle" title="Toggle dark mode">
+      <span id="themeIcon" class="material-symbols-outlined">dark_mode</span>
+    </button>
   </div>
-  
-  <div class="toggle-container">
-    <span class="toggle-label">Auto-trigger every 30s</span>
-    <label class="toggle-switch">
-      <input type="checkbox" id="autoTrigger">
-      <span class="slider"></span>
-    </label>
+
+  <!-- Status Section -->
+  <div class="status-section">
+    <div id="status" class="status inactive">
+      <span id="statusText">Inactive</span>
+    </div>
+    <div class="status-details">
+      <span id="lastTrigger">Last: Never</span>
+      <span id="nextTrigger">Next: --</span>
+    </div>
   </div>
-  
-  <button id="triggerNow" style="width: 100%; padding: 10px; background-color: #5B5FC7; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 14px;">
-    Trigger Now
+
+  <!-- Controls Section -->
+  <div class="controls-section">
+    <div class="control-row">
+      <span class="control-label">Auto-trigger</span>
+      <label class="toggle-switch">
+        <input type="checkbox" id="autoTrigger">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="control-row">
+      <span class="control-label">Interval</span>
+      <select id="intervalSelect" class="interval-select">
+        <option value="15">15 seconds</option>
+        <option value="30" selected>30 seconds</option>
+        <option value="60">1 minute</option>
+        <option value="120">2 minutes</option>
+        <option value="300">5 minutes</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Trigger Button -->
+  <button id="triggerNow" class="btn btn-primary">
+    <span id="triggerButtonText">Trigger Now</span>
+    <span class="shortcut-hint">Alt+Shift+K</span>
   </button>
-  
-  <div class="info">
-    Keeps Teams active by sending harmless keystrokes. Make sure you have a Teams tab open.
+
+  <!-- Schedule Indicator -->
+  <div id="scheduleIndicator" class="schedule-indicator" style="display: none;">
+    <span class="material-symbols-outlined">schedule</span>
+    <span id="scheduleText">Schedule active</span>
   </div>
-  
+
+  <!-- Activity Log -->
+  <div class="log-section">
+    <div class="log-header" id="logHeader">
+      <span class="log-title">Activity Log</span>
+      <span class="log-toggle-icon" id="logToggleIcon">▼</span>
+    </div>
+    <div class="log-content" id="logContent">
+      <div id="logEntries">
+        <div class="log-empty">No activity yet</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Section -->
+  <div class="stats-section">
+    <div class="stat-card">
+      <div class="stat-value" id="todayCount">0</div>
+      <div class="stat-label">Today</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="totalCount">0</div>
+      <div class="stat-label">Total</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="errorCount">0</div>
+      <div class="stat-label">Errors</div>
+    </div>
+  </div>
+
+  <!-- Footer Links -->
+  <div class="footer">
+    <a class="footer-link" id="openOptions">
+      <span class="material-symbols-outlined">settings</span>
+      <span>Settings</span>
+    </a>
+    <a class="footer-link" id="clearStats">
+      <span class="material-symbols-outlined">delete</span>
+      <span>Clear Stats</span>
+    </a>
+  </div>
+
+  <!-- Info Box -->
+  <div class="info-box">
+    Keeps Teams active by simulating harmless activity. Make sure Teams is open in a tab.
+    <br><br>
+    <strong>Shortcuts:</strong> Alt+Shift+T (toggle) • Alt+Shift+K (trigger)
+  </div>
+
   <script src="popup.js"></script>
 </body>
 </html>

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Teams Active Keeper",
-  "version": "1.0",
-  "description": "Keeps Microsoft Teams tab active by sending periodic keystrokes",
+  "version": "2.1",
+  "description": "Keeps Microsoft Teams tab active by sending periodic keystrokes with configurable intervals, scheduling, and statistics",
   "permissions": [
     "storage",
     "tabs",
@@ -27,14 +27,31 @@
   "action": {
     "default_popup": "popup.html",
     "default_icon": {
-      "16": "icon16.png",
-      "48": "icon48.png",
-      "128": "icon128.png"
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
     }
   },
   "icons": {
-    "16": "icon16.png",
-    "48": "icon48.png",
-    "128": "icon128.png"
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_page": "options.html",
+  "commands": {
+    "toggle-auto-trigger": {
+      "suggested_key": {
+        "default": "Alt+Shift+T",
+        "mac": "MacCtrl+Shift+T"
+      },
+      "description": "Toggle auto-trigger on/off"
+    },
+    "trigger-now": {
+      "suggested_key": {
+        "default": "Alt+Shift+K",
+        "mac": "MacCtrl+Shift+K"
+      },
+      "description": "Trigger activity signal now"
+    }
   }
 }
